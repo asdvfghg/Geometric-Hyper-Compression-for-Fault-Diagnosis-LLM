@@ -2,13 +2,11 @@
 
 ## 1. Overview
 
-**Don't Fear Compression: A Lightweight and Deployable Multimodal Fault Diagnosis Large Language Model Empowered by Geometric Hyper-Compression**
-
-Jing-Xiao Liao, Shaojun Nie, Ying Yan, Meiyan Zhang, and Chao He
+This is the official repository of the manuscript: **Don't Fear Compression: A Lightweight and Deployable Multimodal Fault Diagnosis Large Language Model Empowered by Geometric Hyper-Compression**
 
 ### Abstract
 
-Multimodal fault diagnosis large language models (FD-LLMs) unify vibration analysis with natural-language maintenance reporting, however, deploying them on edge hardware faces two obstacles: high decision latency when autoregressive decoding lies on the diagnostic path, and prohibitive weight storage and transient memory spikes during weight reconstruction. To resolve these bottlenecks, we propose a decoupled FD-LLM framework compressed with data-free Geometric Hyper-Compression (`GeoHC`). First, for the FD-LLM framework, a source-routed ensemble of multi-branch vibration experts processes time-domain, envelope-spectrum, and short-time Fourier transform representations to predict fault presence, bearing state, and severity level in milliseconds, while a deterministic interface writes those fixed predictions into a structured header and conditions four bounded calls to a task-adapted LLM backbone for report generation. Second, `GeoHC` encodes adjacent weight pairs directly from the weights into composite lattice-node and radial-shell indices, decoupling dynamic range from centroid resolution and yielding a tighter worst-case tensor MAE bound than both unclipped and clipped uniform scalar quantization under large outlier ranges. Paired with a chunk-wise streaming loader that decodes packed byte slices directly into preallocated dense BF16 parameters, `GeoHC` shrinks the complete pipeline to 0.995 GiB without calibration data, compressing the report backbone to 0.989 GiB (5.81×) and five vibration experts to 6.38 MiB (5.74×). We conduct experiments on the Multimodal Bearing Health Management (MBHM) datasets. The vibration experts achieve the highest mean accuracy among specialized classifiers, while the compressed pipeline preserves diagnostic accuracy on held-out runs at 14.9 ms/query on a server GPU—trading multi-class state accuracy. Under matched upstream decisions on 54 long-form reports, `GeoHC` achieves the highest whole-report advice coverage among compressed baselines. Finally, chunk-wise streaming cuts peak server loading memory by 85.7% with bit-identical weights and enables co-resident execution on an 8 GB NVIDIA Jetson Orin, averaging 40 ms for diagnosis and 22.16 s for complete reports. We have shared our code at <https://github.com/asdvfghg/Geometric-Hyper-Compression-for-Fault-Diagnosis-LLM.git> for readers' validation.
+Multimodal fault diagnosis large language models (FD-LLMs) unify vibration analysis with natural-language maintenance reporting, however, deploying them on edge hardware faces two obstacles: high decision latency when autoregressive decoding lies on the diagnostic path, and prohibitive weight storage and transient memory spikes during weight reconstruction. To resolve these bottlenecks, we propose a decoupled FD-LLM framework compressed with data-free Geometric Hyper-Compression (`GeoHC`). First, for the FD-LLM framework, a source-routed ensemble of multi-branch vibration experts processes time-domain, envelope-spectrum, and short-time Fourier transform representations to predict fault presence, bearing state, and severity level in milliseconds, while a deterministic interface writes those fixed predictions into a structured header and conditions four bounded calls to a task-adapted LLM backbone for report generation. Second, `GeoHC` encodes adjacent weight pairs directly from the weights into composite lattice-node and radial-shell indices, decoupling dynamic range from centroid resolution and yielding a tighter worst-case tensor MAE bound than both unclipped and clipped uniform scalar quantization under large outlier ranges. Paired with a chunk-wise streaming loader that decodes packed byte slices directly into preallocated dense BF16 parameters, `GeoHC` shrinks the complete pipeline to 0.995 GiB without calibration data, compressing the report backbone to 0.989 GiB (5.81×) and five vibration experts to 6.38 MiB (5.74×). We conduct experiments on the Multimodal Bearing Health Management (MBHM) datasets. The vibration experts achieve the highest mean accuracy among specialized classifiers, while the compressed pipeline preserves diagnostic accuracy on held-out runs at 14.9 ms/query on a server GPU—trading multi-class state accuracy. Under matched upstream decisions on 54 long-form reports, `GeoHC` achieves the highest whole-report advice coverage among compressed baselines. Finally, chunk-wise streaming cuts peak server loading memory by 85.7% with bit-identical weights and enables co-resident execution on an 8 GB NVIDIA Jetson Orin, averaging 40 ms for diagnosis and 22.16 s for complete reports. 
 
 ![Figure 1. Source-routed vibration experts, geometric compression, and decision-conditioned report generation on an edge device.](assets/Figure1.png)
 
@@ -167,18 +165,5 @@ The report backbone and task adapter are built locally using [the training and c
 - Haotian Peng et al. *BearLLM: A Prior Knowledge-Enhanced Bearing Health Management Framework with Unified Vibration Signal Representation*. AAAI 2025. The vibration encoder and instruction-tuning components build on the [BearLLM implementation](https://github.com/SIA-IDE/BearLLM). [Paper and dataset citation](https://doi.org/10.1609/aaai.v39i19.34188).
 - Qwen Team. [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115), 2024.
 - Edward J. Hu et al. [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685), ICLR 2022.
-
-```bibtex
-@article{peng2025bearllm,
-  title = {{BearLLM}: A Prior Knowledge-Enhanced Bearing Health Management Framework with Unified Vibration Signal Representation},
-  author = {Peng, Haotian and Liu, Jiawei and Du, Jinsong and Gao, Jie and Wang, Wei},
-  journal = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year = {2025},
-  volume = {39},
-  number = {19},
-  pages = {19866--19874},
-  doi = {10.1609/aaai.v39i19.34188}
-}
-```
 
 The repository retains its [Apache 2.0 license](LICENSE). Consult the dataset and model cards for the terms of the external resources.
