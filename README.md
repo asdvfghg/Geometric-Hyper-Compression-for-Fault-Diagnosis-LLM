@@ -161,7 +161,6 @@ The report backbone and task adapter are built locally using [the training and c
 
 ## 6. References
 
-- Jing-Xiao Liao, Shaojun Nie, Ying Yan, Meiyan Zhang, and Chao He. *Don't Fear Compression: A Lightweight and Deployable Multimodal Fault Diagnosis Large Language Model Empowered by Geometric Hyper-Compression*. Manuscript. [Project repository](https://github.com/asdvfghg/Geometric-Hyper-Compression-for-Fault-Diagnosis-LLM).
 - Haotian Peng et al. *BearLLM: A Prior Knowledge-Enhanced Bearing Health Management Framework with Unified Vibration Signal Representation*. AAAI 2025. The vibration encoder and instruction-tuning components build on the [BearLLM implementation](https://github.com/SIA-IDE/BearLLM). [Paper and dataset citation](https://doi.org/10.1609/aaai.v39i19.34188).
 - Qwen Team. [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115), 2024.
 - Edward J. Hu et al. [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685), ICLR 2022.
